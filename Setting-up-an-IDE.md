@@ -26,7 +26,40 @@ An example configuration can be found here:
 
 ## Creating a new project for a plugin.
 
-### Setting up a plugin template.
+### Creating a project from the scratch
+Existing source files, can be turned into a Code::Blocks project.  
+
+**Creating the project files**
+
+1. Click on `File -> New -> Project` on the menu bar.
+2. Choose `Empty project` and press `Go`
+3. Click on `Next`
+4. Set a project title
+5. Fill in the path of the (existing) project
+6. Make sure the `resulting filename` is correct (removing on directory)
+7. Press on `Next`
+8. Choose the `GNU GCC Compiler for PowerPC (HighTec)`
+9. Press `Finish`
+
+**Configure the project - setting custom makefile**
+1. Right click on the project and choose `Properties`
+2. Tick the checkbox at `This is a custom Makefile`, to a custom Makefile.
+3. Save the settings by clicking on `Ok`
+4. Right click on the project and choose `Build options`
+5. Go to the tab `"Make" commands`
+6. Set `Build project/target` to `make -j8`
+7. Set `Clean project/target` to `make clean`
+8. Save the setting by pressing `Ok`
+
+**Configure the project - adding include paths**
+To have the best experience with the auto-completion, you need to add the header of all linked static libs.  
+This can be done with the following steps:  
+1. Right click on the project and choose `Properties`
+2. Open the C/C++ parser options` tab
+3. Add all missing include path using the `Add` button.
+4. Save the settings by pressing `Ok`.
+
+## Setting up a plugin template.
 The Wii U Plugin also provides an example Code::Blocks project which can be used as a template.  
 It can be found in the following directoy of this repository:  
 `ide_templates\codeblocks`  
@@ -46,8 +79,8 @@ Now you are ready to save it as an user template. To do this, click on `File -> 
 
 ![Adding project as template](https://i.imgur.com/nUYEsEC.gif)
 
-### Creating a plugin using the template
-1. Clicking on `File -> New -> From template` on the menu bar.
+## Creating a plugin using the template
+1. Click on `File -> New -> From template` on the menu bar.
 2. Choose the template you have just created
 3. Press `Go`
 4. Choose a destination folder
