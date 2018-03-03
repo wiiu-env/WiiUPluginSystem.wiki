@@ -26,7 +26,7 @@ An example configuration can be found here:
 
 ## Creating a new project for a plugin.
 
-## Creating a new plugin using the template.
+### Setting up a plugin template.
 The Wii U Plugin also provides an example Code::Blocks project which can be used as a template.  
 It can be found in the following directoy of this repository:  
 `ide_templates\codeblocks`  
@@ -45,3 +45,13 @@ linking ... /g/Programmieren/WiiUPluginSystem/ide_templates/codeblocks/codeblock
 Now you are ready to save it as an user template. To do this, click on `File -> Save project as template` and enter an template name.  
 
 ![Adding project as template](https://i.imgur.com/nUYEsEC.gif)
+
+### Creating a plugin using the template
+1. Clicking on `File -> New -> From template` on the menu bar.
+2. Choose the template you have just created
+3. Press `Go`
+4. Choose a destination folder
+5. Choose a name for the project
+6. Profit  
+
+![Created a project from a user template](https://i.imgur.com/KKAbz4n.gif)
