@@ -2,7 +2,7 @@
 **If you haven't done this yet, you can [follow this tutorial](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-the-Toolchain).**
 
 # Common Wii U libraries
-The plugins can be linked with any static library. For the Wii U there are already some helpful libraries available.  ****
+The plugins can be linked with any static library. For the Wii U there are already some helpful libraries available.
 ## Requires libraries
 ### dynamic_libs
 To able to compile plugins, you need to install the _dynamic_libs_.  
