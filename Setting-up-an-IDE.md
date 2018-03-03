@@ -27,7 +27,7 @@ An example configuration can be found here:
 ## Creating a new project for a plugin.
 
 ### Creating a project from the scratch
-Existing source files, can be turned into a Code::Blocks project.  
+Existing source files, can be turned into a Code::Blocks project. This requires an existing Makefile was will be used.  
 
 **Creating the project files**
 
@@ -51,13 +51,22 @@ Existing source files, can be turned into a Code::Blocks project.
 7. Set `Clean project/target` to `make clean`
 8. Save the setting by pressing `Ok`
 
-**Configure the project - adding include paths**
+**Configure the project - adding include paths**  
 To have the best experience with the auto-completion, you need to add the header of all linked static libs.  
 This can be done with the following steps:  
 1. Right click on the project and choose `Properties`
 2. Open the C/C++ parser options` tab
 3. Add all missing include path using the `Add` button.
 4. Save the settings by pressing `Ok`.
+
+Common include paths would be:
+```
+C:\devkitPro\wups\include
+C:\devkitPro\portlibs\ppc\include
+C:\devkitPro\portlibs\ppc\include\libutils
+```
+
+Now you are ready to build your projects.
 
 ## Setting up a plugin template.
 The Wii U Plugin also provides an example Code::Blocks project which can be used as a template.  
