@@ -3,7 +3,7 @@
 
 # Common Wii U libraries
 The plugins can be linked with any static library. For the Wii U there are already some helpful libraries available.
-## Requires libraries
+## Required libraries
 ### dynamic_libs
 To able to compile plugins, you need to install the _dynamic_libs_.  
 Clone the **lib** branch of the dynamic_libs repository with the following command:
