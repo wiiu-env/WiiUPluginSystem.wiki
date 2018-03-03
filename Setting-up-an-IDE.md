@@ -22,6 +22,26 @@ Once you have opened Code::Blocks, you can access the compiler options via `Sett
 11. Save the settings by clicking on `Ok`
 
 An example configuration can be found here:  
-![Example configuration of the compiler in Code::Blocks](https://i.imgur.com/2C5ao1x.png)
+![Example configuration of the compiler in Code::Blocks](https://i.imgur.com/cnfkmHR.gif)
 
 ## Creating a new project for a plugin.
+
+## Creating a new plugin using the template.
+The Wii U Plugin also provides an example Code::Blocks project which can be used as a template.  
+It can be found in the following directoy of this repository:  
+`ide_templates\codeblocks`  
+The directory contains a project file (`windows_template.cbp`), a example source file (`src/main.cpp`) and a default Makefile (`Makefile`).
+Once you've opened the project in Code::Blocks, make sure you can compile it. Press `Ctrl + F11` to call `make clean && make`. You can also do `right click -> Rebuild` on the project.  
+
+If everything was setup correctly, you should see this in the console:
+``` Bash
+Running command: make -j8
+main.cpp
+linking ... output.elf
+checking for missing symbols ...
+linking ... /g/Programmieren/WiiUPluginSystem/ide_templates/codeblocks/codeblocks.mod
+```
+
+Now you are ready to save it as an user template. To do this, click on `File -> Save project as template` and enter an template name.  
+
+![Adding project as template](https://i.imgur.com/nUYEsEC.gif)
