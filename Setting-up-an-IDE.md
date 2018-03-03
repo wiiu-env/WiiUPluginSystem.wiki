@@ -66,7 +66,17 @@ C:\devkitPro\portlibs\ppc\include
 C:\devkitPro\portlibs\ppc\include\libutils
 ```
 
-Now you are ready to build your projects.
+**Adding the source files**  
+To add the source files:  
+1. Right click on the project and choose `Add files recursively...`
+2. Choose the project folder (should be default)
+3. Click on `Ok`
+4. Click again on `Ok`
+5. Click one last time on `Ok`  
+
+Now you should see your source files and can modify them. Try to build the project with `CTRL + F9`  
+
+![Creating a new project from the scratch](https://i.imgur.com/SpU4lbj.gif)
 
 ## Setting up a plugin template.
 The Wii U Plugin also provides an example Code::Blocks project which can be used as a template.  
