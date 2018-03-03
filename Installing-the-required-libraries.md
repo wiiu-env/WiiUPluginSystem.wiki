@@ -41,6 +41,8 @@ To be able to compile the loader, you need these libraries:
 - [libutils](https://github.com/Maschell/libutils) for common functions.  
 - [libgui](https://github.com/Maschell/libgui) for the gui elements.
 
+Install them according to their readmes.
+
 # WUPS library
 To be able to create own plugins, you need the Wii U Plugin System library.
 You also need the _dynamic_libs_ library from the first part of this tutorial.  
