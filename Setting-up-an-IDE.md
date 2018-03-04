@@ -23,3 +23,8 @@ Once you have opened Code::Blocks, you can access the compiler options via `Sett
 
 An example configuration can be found here:  
 ![Example configuration of the compiler in Code::Blocks](https://i.imgur.com/cnfkmHR.gif)
+
+## Next steps
+Now you can turn any exisiting project into an Code::Blocks project by following [this](https://github.com/Maschell/WiiUPluginSystem/wiki/Creating-a-Code::Blocks-project-from-the-scratch) tutorial.  
+
+Or you can use the the Code::Blocks template to create a new plugin project from the scratch. A tutroial can be found [here](https://github.com/Maschell/WiiUPluginSystem/wiki/Using-project-templates-in-Code::Blocks).
