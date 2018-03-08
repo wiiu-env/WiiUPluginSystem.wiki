@@ -92,6 +92,7 @@ A list of possible values can be found here:
 | WUPS_APP_STATUS_CLOSED | App is going to be closed  |
 | WUPS_APP_STATUS_UNKNOWN | Unknown status. |
 
+------
 ### INITIALIZE_PLUGIN()
 **Arguments:**
 - none
@@ -104,6 +105,7 @@ The plugin was successfully loaded by the plugin loader and the loader is going 
 
 Everytime the loader gets opened, existing plugins get unloaded. This means it's possible that the hook is called more than once during the console runtime. Effectivly the hook is called when the loader exists and the plugin is active.
 
+------
 ### DEINITIALIZE_PLUGIN()
 **Arguments:**
 - none
