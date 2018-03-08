@@ -8,7 +8,7 @@ Before you can develope a plugin, you need to set up your envrionment:
 # Templates /  Examples
 
 An example plugin can be found here:  
-https://github.com/Maschell/WiiUPluginSystem/tree/master/plugins/example_plugin
+https://github.com/Maschell/WiiUPluginSystem/tree/master/plugins/example_plugin  
 A template for Code::Blocks can be found here:  
 https://github.com/Maschell/WiiUPluginSystem/wiki/Using-project-templates-in-Code::Blocks
 
