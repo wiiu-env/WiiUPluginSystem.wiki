@@ -22,7 +22,7 @@ TODO
 TODO
 
 # Simple example
-This is on of the simplest plugin possible:  
+This is one of the simplest plugin possible:  
 ``` C
 #include <wups.h> 
 
@@ -41,4 +41,34 @@ ON_APPLICATION_START(){
     log_init();
     DEBUG_FUNCTION_LINE("ON_APPLICATION_PLUGIN\n");
 }
+
+// Lets replace FSOpenFile
+DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *path, const char *mode, int *handle, int error) {
+    int result = real_FSOpenFile(pClient, pCmd, path, mode, handle, error);
+
+    log_printf("FSOpenFile called for folder %s! Result %d\n",path,result);
+    return result;
+}
+
+// Replace it.
+WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
+This code does serval things. At first it includes the wups header `<wups.>` which is needed to use any WUPS related functions / macros. 
+ 
+### Meta information
+After that, multiple macros will define the meta information of the plugin. These are **mandatory**.All macros take string as an argument. Here is an overview over all meta information macros:
+
+|  Macro | Description |
+|---|---|
+| WUPS_PLUGIN_NAME | Name of the plugin |
+| WUPS_PLUGIN_DESCRIPTION  | Short description of the plugin |
+| WUPS_PLUGIN_VERSION  | Plugin version |
+| WUPS_PLUGIN_AUTHOR | Author(s) of the plugin |
+| WUPS_PLUGIN_LICENSE | The license of the plugin |
+
+The plugin also stores some "hidden" meta information that will be generated automatically. More information can be found: here (TODO)
+
+### Hooks
+The plugin system provides serveral hooks the plugin can use.
+
+### Function replacing
