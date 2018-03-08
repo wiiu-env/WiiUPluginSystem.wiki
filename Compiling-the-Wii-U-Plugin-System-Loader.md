@@ -16,6 +16,8 @@ The loader has some dependencies, a full list can be found here:
 
 Install the according to their readmes. Don't forget to install their dependencies.
 
+**Note: Don't forget to install the [WUPS library](https://github.com/Maschell/WiiUPluginSystem/wiki/Installing-the-required-libraries#wups-library)**
+
 ### Other dependencies
 
 All needed dependencies are in the "loader/libs" folder of this repository. Extract the "portlibs.zip" archive into your devkitPro directory.
