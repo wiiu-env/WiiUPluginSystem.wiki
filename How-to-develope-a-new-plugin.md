@@ -83,7 +83,7 @@ This hook gets called whenever the status of the running application changes.
 
 **Notes:**  
 
-A list of possible values can be found here:
+A list of possible values for the arguement can be found here:
 
 | Value | Description |
 |---|---|
@@ -117,5 +117,29 @@ The plugin was active and the loader gets re-opened.
 **Notes:**  
 
 Everytime the loader gets opened, existing plugins get unloaded. Before the actual unloading, this hook gets called.
+
+------
+### ON_APPLICATION_START(myargs)
+**Arguments:**
+- wups_loader_app_started_args_t: arguments provided by the loader.
+
+**Gets called when:**  
+
+Gets called when a application was started, but **before** the function were patched. The given arguments provides some extra information. Check the notes for detailed information.
+
+**Notes:**  
+If you want to hook into the application start, but **after** the function were patched, use the ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
+
+wups_loader_app_started_args_t is a struct with the following elements:  
+``` C
+typedef struct wups_loader_app_started_args_t {
+     bool sd_mounted;    // is true when an sd card was mounted.
+     bool usb_mounted;   // is true when an usb device was mounted.
+} wups_loader_app_started_args_t;
+```
+Make sure to use the FS_Access() macro to actually get access to the sd/usb device. Read the following page for detailed information: TODO
+
+
+
 
 ## Function replacing
