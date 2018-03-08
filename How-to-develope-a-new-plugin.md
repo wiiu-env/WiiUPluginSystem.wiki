@@ -68,7 +68,52 @@ After that, multiple macros will define the meta information of the plugin. Thes
 
 The plugin also stores some "hidden" meta information that will be generated automatically. More information can be found: here (TODO)
 
-### Hooks
+## Hooks
 The plugin system provides serveral hooks the plugin can use.
+An overview of all hooks can be found here:
 
-### Function replacing
+------
+### ON_APP_STATUS_CHANGED(status)
+**Arguments:**
+- wups_loader_app_status_t: the current status of the application.  
+
+**Gets called when:**  
+
+This hook gets called whenever the status of the running application changes.  
+
+**Notes:**  
+
+A list of possible values can be found here:
+
+| Value | Description |
+|---|---|
+| WUPS_APP_STATUS_FOREGROUND | App is now running in foreground | 
+| WUPS_APP_STATUS_BACKGROUND | App is now running in background  (e.g. the home menu has been called)|
+| WUPS_APP_STATUS_CLOSED | App is going to be closed  |
+| WUPS_APP_STATUS_UNKNOWN | Unknown status. |
+
+### INITIALIZE_PLUGIN()
+**Arguments:**
+- none
+
+**Gets called when:**  
+
+The plugin was successfully loaded by the plugin loader and the loader is going to exit.
+
+**Notes:**  
+
+Everytime the loader gets opened, existing plugins get unloaded. This means it's possible that the hook is called more than once during the console runtime. Effectivly the hook is called when the loader exists and the plugin is active.
+
+### DEINITIALIZE_PLUGIN()
+**Arguments:**
+- none
+
+**Gets called when:**  
+
+The plugin was active and the loader gets re-opened.
+
+**Notes:**  
+
+Everytime the loader gets opened, existing plugins get unloaded. Before the actual unloading, this hook gets called.
+
+## Function replacing
