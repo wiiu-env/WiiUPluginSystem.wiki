@@ -128,7 +128,7 @@ Everytime the loader gets opened, existing plugins get unloaded. Before the actu
 Gets called when a application was started, but **before** the function were patched. The given arguments provides some extra information. Check the notes for detailed information.
 
 **Notes:**  
-If you want to hook into the application start, but **after** the function were patched, use the ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
+If you want to hook into the application start, but **after** the function were patched, use the _ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
 
 wups_loader_app_started_args_t is a struct with the following elements:  
 ``` C
@@ -139,6 +139,44 @@ typedef struct wups_loader_app_started_args_t {
 ```
 Make sure to use the FS_Access() macro to actually get access to the sd/usb device. Read the following page for detailed information: TODO
 
+------
+### ON_APPLICATION_START()
+**Arguments:**
+- none
+
+**Gets called when:**  
+
+Gets called when a application was started, but **after** the function were patched.
+
+**Notes:**  
+If you want to hook into the application start, but **before** the function were patched, use the _ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
+
+
+------
+### ON_APPLICATION_ENDING()
+**Arguments:**
+- none
+
+**Gets called when:**  
+
+Gets called when the application is ending.
+
+**Notes:**  
+This hook gets called whenever the console uses ___PPCExit()_. This may be too late for some applications. As an alternative you could also use the __ON_APP_STATUS_CHANGED__ hook and check for the _WUPS_APP_STATUS_CLOSED_ status. This indicates the request of closing the running application. For more information check the _ON_APP_STATUS_CHANGED_ hook.
+
+
+
+------
+### ON_VYSNC()
+**Arguments:**
+- none
+
+**Gets called when:**  
+
+Gets called when the console is waiting for VSync, which is on each (rendered) frame.
+
+**Notes:**  
+This hook gets called **before** the console actually calls _GX2WaitForVsync_.
 
 
 
