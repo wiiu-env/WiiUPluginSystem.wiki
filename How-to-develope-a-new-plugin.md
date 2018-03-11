@@ -54,6 +54,8 @@ DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *
 WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
 This code does serval things. At first it includes the wups header `<wups.>` which is needed to use any WUPS related functions / macros. 
+
+A list of all available hooks can be found here: https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks  
  
 ### Meta information
 After that, multiple macros will define the meta information of the plugin. These are **mandatory**.All macros take string as an argument. Here is an overview over all meta information macros:
@@ -67,8 +69,6 @@ After that, multiple macros will define the meta information of the plugin. Thes
 | WUPS_PLUGIN_LICENSE | The license of the plugin |
 
 The plugin also stores some "hidden" meta information that will be generated automatically. More information can be found: here (TODO)
-
-
 
 
 ## Function replacing
