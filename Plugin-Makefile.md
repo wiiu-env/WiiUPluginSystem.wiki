@@ -10,6 +10,17 @@ The `Makefile` and `makefile.mk` can be found inside the [example plugin](https:
 # makefile.mk
 The `makefile.mk` should be self explanatory, but common changes will be explained here.
 
+## Defines variables that can be used
+Inside the `makefile.mk` multiple variables are already set, here is a short overview.
+
+| Varibale | Value |
+| --- | --- |
+| $(DEVKITPRO) | Refers to the devkitPro directory |
+| $(DEVKITPPC) | Refers to the devkitPPC directory |
+| $(WUPSDIR) | Refers to the directory of the installed WUPS libary |
+| $(PORTLIBS) | Refers to the directory of the installed portlibs |
+| $(GCC_VER) | Contains the installed/used GCC version |
+
 ## Enable logging
 ```Makefile
 # Compiling the projects with libutils logging code?
@@ -29,7 +40,7 @@ SOURCES             := src
 DATA                :=	
 
 # Include directories
-INCLUDES := src
+INCLUDES            := src
 ```
 
 * `TARGET` defines the output filename. `$(notdir $(CURDIR)).mod` is the default value which result in DIR_NAME.mod. The file extenstion needs to be `.mod` to be recognized by the plugin loader.  
@@ -48,3 +59,18 @@ CFLAGS              :=
 CXXFLAGS            := 
 ```
 Set `CFLAG` to specify extra `C compiler` flags. Set `CXXFLAG` to specify extra `C++ compiler` flags.
+
+## Linking with libraries
+```Makefile
+
+#---------------------------------------------------------------------------------
+# list of directories containing libraries, this must be the top level containing
+# include and lib
+#---------------------------------------------------------------------------------
+LIBDIRS             := $(WUPSDIR) $(PORTLIBS)
+
+#---------------------------------------------------------------------------------
+# any extra libraries we wish to link with the project
+#---------------------------------------------------------------------------------
+LIBS                := -lwups -lutils -ldynamiclibs
+```
