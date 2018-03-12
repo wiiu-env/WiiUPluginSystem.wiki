@@ -14,12 +14,34 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Using-project-templates-in-Cod
 
 Both ways provide a Makefile that is compatible with the plugin system.
 
-## Tweaking the Makefile
+# Developing the plugin
+This part provides all information you need for developing a new plugin.
+## Meta information
+Multiple macros will define the meta information of the plugin. These are **mandatory**. 
+All macros take a string as an argument.   
 
-### Adding more source / include / data folder
-TODO
-### Adding libraries
-TODO
+Here is an overview over all meta information macros:  
+
+|  Macro | Description |
+|---|---|
+| WUPS_PLUGIN_NAME | Name of the plugin |
+| WUPS_PLUGIN_DESCRIPTION  | Short description of the plugin |
+| WUPS_PLUGIN_VERSION  | Plugin version |
+| WUPS_PLUGIN_AUTHOR | Author(s) of the plugin |
+| WUPS_PLUGIN_LICENSE | The license of the plugin |
+
+The plugin also stores some "hidden" meta information that will be generated automatically. More information can be found: here (TODO)
+
+## Makefile
+More information on adjusting the Makefile can be found here:  
+https://github.com/Maschell/WiiUPluginSystem/wiki/Plugin-Makefile
+
+## Hooks
+The plugin can set up serveral hooks which will be called by the plugin loader. Details can be found here:   
+https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks
+
+## Function replacing
+The plugin provides an easy way to override existing SDK functions. Detailed information can  be found here:  
 
 # Simple example
 This is one of the simplest plugin possible:  
@@ -54,21 +76,3 @@ DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *
 WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
 This code does serval things. At first it includes the wups header `<wups.>` which is needed to use any WUPS related functions / macros. 
-
-A list of all available hooks can be found here: https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks  
- 
-### Meta information
-After that, multiple macros will define the meta information of the plugin. These are **mandatory**.All macros take string as an argument. Here is an overview over all meta information macros:
-
-|  Macro | Description |
-|---|---|
-| WUPS_PLUGIN_NAME | Name of the plugin |
-| WUPS_PLUGIN_DESCRIPTION  | Short description of the plugin |
-| WUPS_PLUGIN_VERSION  | Plugin version |
-| WUPS_PLUGIN_AUTHOR | Author(s) of the plugin |
-| WUPS_PLUGIN_LICENSE | The license of the plugin |
-
-The plugin also stores some "hidden" meta information that will be generated automatically. More information can be found: here (TODO)
-
-
-## Function replacing
