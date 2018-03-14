@@ -42,7 +42,7 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks
 
 ## Function replacing
 The plugin provides an easy way to override existing SDK functions. Detailed information can  be found here:  
-
+https://github.com/Maschell/WiiUPluginSystem/wiki/Function-replacing
 # Simple example
 This is one of the simplest plugin possible:  
 ``` C
@@ -75,4 +75,6 @@ DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *
 // Replace it.
 WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
-This code does serval things. At first it includes the wups header `<wups.>` which is needed to use any WUPS related functions / macros. 
+This code does serval things. At first it includes the wups header `<wups.>` which is needed to use any WUPS related functions / macros. After that the meta information are set. The `ON_APPLICATION_START` hook is used to log a short messages everytime an application was started. At the end a function replacement for the `FSOpenFile` function of the `coreinit.rpl` is replaced.  
+A example plugin with detailed comments can be found here:  
+https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp
