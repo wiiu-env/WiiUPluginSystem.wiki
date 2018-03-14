@@ -10,6 +10,7 @@ Here will be put some useful information for the developers.
 * [Setting up the Toolchain](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-the-Toolchain)
 
 ## Development of plugins
+The following wiki pages will help creating new plugins:
 ### Requirements and setup
 * [Installing the required libraries for creating plugins](https://github.com/Maschell/WiiUPluginSystem/wiki/Installing-the-required-libraries).
 * [Setting up an IDE](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-an-IDE)
