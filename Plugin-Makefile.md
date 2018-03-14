@@ -48,7 +48,7 @@ INCLUDES            := src
 * `DATA` defines a _list_ of directories that will be scanned for binary files (Like fonts, sounds, images). Multiple folder are seperated by a space.  
 * `INCLUDES` defines a _list_ of directories that will be scanned for head files (.h and .hpp). Multiple folder are seperated by a space. 
 
-## Compiler flags
+## Compiler and linking flags
 ```Makefile
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -57,8 +57,16 @@ INCLUDES            := src
 CFLAGS              := 
 # Extra C++ compiler flags
 CXXFLAGS            := 
+# Extra linking flags for all linking steps
+LD_FLAGS            := 
+# extra linking flags for linking the temporarily elf file (using ld)
+LD_FLAGS_ELF        := 
+# extra linking flags for linking the final mod file (using gcc/g++)
+LD_FLAGS_MOD := 
 ```
 Set `CFLAG` to specify extra `C compiler` flags. Set `CXXFLAG` to specify extra `C++ compiler` flags.
+For linking, flags can be set for three different places. `LD_FLAGS_ELF` sets extra flags for the temporarily linking step. `LD_FLAGS_MOD` sets flags for the final step, which will link the previously created .elf with static libaries. 
+`LD_FLAGS` sets linking flags for borth steps at once.
 
 ## Linking with libraries
 ```Makefile
