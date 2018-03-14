@@ -17,6 +17,8 @@ git
 7z
 ```
 
+This script creates a new directory `portlib_repos` where the repository will be stored. When running for the first time, the repositories will be cloned, built and installed. Running a second time will update the repositories and rebuild/reinstalled the libraries on updates.
+
 ## Installing libraries manually
 The loader has some dependencies, a full list can be found here:  
 - [libiosuhax](https://github.com/dimok789/libiosuhax) (Build WITHOUT the WUT flag set.)
