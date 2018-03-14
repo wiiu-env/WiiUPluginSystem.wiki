@@ -1,4 +1,6 @@
-The plugin system provides serveral hooks the plugin can use.
+The plugin system provides serveral hooks the plugin can use. An example plugin that is using all hooks can be found [here](https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp). 
+
+
 An overview of all hooks can be found here:
 
 # ON_APP_STATUS_CHANGED(status)
