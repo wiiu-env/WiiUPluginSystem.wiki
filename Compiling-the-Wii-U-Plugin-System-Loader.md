@@ -1,6 +1,6 @@
 # Requirements
-To be able to compile the loader, you need to already have installed the [toolchain](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-the-Toolchain) and [required libs](https://github.com/Maschell/WiiUPluginSystem/wiki/Installing-the-required-libraries). Make sure to also install DevkitARM!  
-Most of this wiki page will just installed more libs.
+To be able to compile the loader, you need to already have installed the [toolchain](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-the-Toolchain) and [required libs](https://github.com/Maschell/WiiUPluginSystem/wiki/Installing-the-required-libraries).  
+**Make sure to also install DevkitARM!**
 
 # Compiling the loader
 Before the loader can be compiled, dependencies need to be installed. This can be either can via an experimental bash script or manually.
