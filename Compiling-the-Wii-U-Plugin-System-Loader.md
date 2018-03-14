@@ -3,9 +3,21 @@ To be able to compile the loader, you need to already have installed the [toolch
 Most of this wiki page will just installed more libs.
 
 # Compiling the loader
+Before the loader can be compiled, dependencies need to be installed. This can be either can via an experimental bash script or manually.
 
+## Installing libraries via bash script
+The plugin system provides an experimental bash script that clones all needed git repositories and builds/installs these libraries.  
+The script can be found here:  
+https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp
 
-## Installing even more libraries
+Before the bash script can be used, make sure you have the following tools installed and set to your `PATH` variable.
+```
+devkitPro
+git
+7z
+```
+
+## Installing libraries manually
 The loader has some dependencies, a full list can be found here:  
 - [libiosuhax](https://github.com/dimok789/libiosuhax) (Build WITHOUT the WUT flag set.)
 - [libfat](https://github.com/aliaspider/libfat/)
