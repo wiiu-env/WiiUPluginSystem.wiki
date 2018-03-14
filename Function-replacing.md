@@ -1,4 +1,5 @@
-The plugin system allows plugins to replace (dynamically) loaded system functions.
+The plugin system allows plugins to replace (dynamically) loaded system functions.  
+**Keep in mind that other plugin also could override function and may manipulate the arguments or return values!**
 # Declare function replacement
 The function replacement itself is done by a macro:
 ```C
