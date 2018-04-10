@@ -5,7 +5,7 @@
 The plugins can be linked with any static library. For the Wii U there are already some helpful libraries available.
 ## Required libraries
 
-You can follow the following tutorial or just the automatic installation bash script (required 7z and git):  
+You can follow the following tutorial or just the automatic installation bash script (requires 7z and git):  
 https://github.com/Maschell/WiiUPluginSystem/blob/master/installupdateportlibs.sh  
 The script is automatically cloning, updating the repositories and build and install the libraries afterwards. Just re-run it to update the libraries
 
