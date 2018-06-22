@@ -40,7 +40,7 @@ Individual plugins may require more libraries
 To be able to compile the loader, you need these libraries:  
 
 - [libiosuhax](https://github.com/dimok789/libiosuhax) (Build WITHOUT the WUT flag set.)
-- [libfat](https://github.com/aliaspider/libfat/)
+- [libfat](https://github.com/aliaspider/libfat/) (Build with `make wiiu-release && make wiiu-install`
 - [libntfs](https://github.com/Maschell/libntfs-wiiu) (Build with make wiiu-install)
 - [dynamic_libs](https://github.com/Maschell/dynamic_libs/tree/lib) for access to the functions.
 - [libutils](https://github.com/Maschell/libutils) for common functions.  
