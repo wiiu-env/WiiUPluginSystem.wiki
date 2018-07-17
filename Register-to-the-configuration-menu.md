@@ -1,0 +1,1 @@
+Plugin can register itself to the configuration menu. This menu can be opened during gameplay and can used to configure the running plugins.
