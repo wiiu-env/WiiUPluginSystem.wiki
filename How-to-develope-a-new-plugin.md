@@ -14,6 +14,8 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Using-project-templates-in-Cod
 
 Both ways provide a Makefile that is compatible with the plugin system.
 
+The [WUPSPluginPlayground](https://github.com/Maschell/WUPSPluginPlayground) provides some simple plugins which can be used for reference. For most features of a plugin can use there is a corresponding "testing" app.
+
 # Developing the plugin
 This part provides all information you need for developing a new plugin.
 ## Meta information
