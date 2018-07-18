@@ -18,7 +18,8 @@ The "make" builds the library, the "make install" copies it into your DEVKITPRO 
 
 # WUT
 [wut](https://github.com/decaf-emu/wut) is a Wii U Toolchain / SDK for creating rpx/rpl, which provides header for most system rpl files (like coreinit, gx2 etc.). It provides stub libraries for these rpl's, including exports for all functions.  
-WUPS plugins support using system functions by linking againts the wut libraries.
+WUPS plugins support using system functions by linking against the wut libraries.  
+  
 Instructions on how to install wut can be found on the [official repository](https://github.com/decaf-emu/wut).
 
 # libutils (wut edition)
