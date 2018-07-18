@@ -18,6 +18,7 @@ Inside the `makefile.mk` multiple variables are already set, here is a short ove
 | $(DEVKITPRO) | Refers to the devkitPro directory |
 | $(DEVKITPPC) | Refers to the devkitPPC directory |
 | $(WUPSDIR) | Refers to the directory of the installed WUPS libary |
+| $(WUT_ROOT) | Refers to the directory of the installed wut |
 | $(PORTLIBS) | Refers to the directory of the installed portlibs |
 | $(GCC_VER) | Contains the installed/used GCC version |
 
@@ -28,6 +29,25 @@ DO_LOGGING := 1
 ```
 This is a [libutils](https://github.com/Maschell/libutils) specific option. When it's set to 0, no logging related code will be compiled into the binary.
 
+## WUT specific options
+It's possible to use some wut speficic options, these require wut to be installed.
+
+```
+# Links against the wut implementation of newlib, this is useful for using any function
+# from the C standard library
+WUT_ENABLE_NEWLIB   := 0
+
+# Links against the wut implementation of stdcpp, this is useful for using any function
+# from the C++ standard library. This will enable WUT_ENABLE_NEWLIB if you have not already done so.
+WUT_ENABLE_CPP      := 0
+
+# By default newlib will allocate 90% of the default heap for use with sbrk & malloc, 
+# if this is unacceptable to you then you should use this as it replaces the newlib 
+# malloc functions which ones which redirect to the CafeOS default heap functions 
+# such as MEMAllocFromDefaultHeap.
+WUT_DEFAULT_MALLOC  := 1
+```
+In most cases you want to enable `WUT_DEFAULT_MALLOC` to able to use `malloc`, `free` etc.
 ## Input / Output
 ```Makefile
 # Target filename
@@ -51,22 +71,21 @@ INCLUDES            := src
 ## Compiler and linking flags
 ```Makefile
 #---------------------------------------------------------------------------------
-# options for code generation
+# options for code generation and linking
 #---------------------------------------------------------------------------------
+# Extra C AND C++ compiler flags
+COMMON_CFLAGS       := 
 # Extra C compiler flags
-CFLAGS              := 
+CFLAGS              :=
 # Extra C++ compiler flags
-CXXFLAGS            := 
+CXXFLAGS            :=
 # Extra linking flags for all linking steps
-LD_FLAGS            := 
-# extra linking flags for linking the temporarily elf file (using ld)
-LD_FLAGS_ELF        := 
-# extra linking flags for linking the final mod file (using gcc/g++)
-LD_FLAGS_MOD := 
+LDFLAGS             := 
 ```
-Set `CFLAG` to specify extra `C compiler` flags. Set `CXXFLAG` to specify extra `C++ compiler` flags.
-For linking, flags can be set for three different places. `LD_FLAGS_ELF` sets extra flags for the temporarily linking step. `LD_FLAGS_MOD` sets flags for the final step, which will link the previously created .elf with static libaries. 
-`LD_FLAGS` sets linking flags for borth steps at once.
+* Set `COMMON_CFLAGS` to specify extra flags for the C and C++ compiler..  
+* Set `CFLAG` to specify extra only `C compiler` flags.  
+* Set `CXXFLAG` to specify extra only `C++ compiler` flags. 
+* Set `LD_FLAGS` to add custom linking flags.
 
 ## Linking with libraries
 ```Makefile
@@ -75,12 +94,12 @@ For linking, flags can be set for three different places. `LD_FLAGS_ELF` sets ex
 # list of directories containing libraries, this must be the top level containing
 # include and lib
 #---------------------------------------------------------------------------------
-LIBDIRS             := $(WUPSDIR) $(PORTLIBS)
+LIBDIRS             := $(WUPSDIR) $(WUT_ROOT)
 
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS                := -lwups -lutils -ldynamiclibs
+LIBS                := -lwups -lutilswut -lcoreinit -lnsysnet
 #---------------------------------------------------------------------------------
 # Will be added to the final lib paths
 # example: 
@@ -92,9 +111,10 @@ EXTERNAL_LIBPATHS   :=
 # Will be added to the final include paths
 # -IC:/library1/include
 #---------------------------------------------------------------------------------
-EXTERNAL_INCLUDE    :=  -I$(PORTLIBS)/include/libutils
+EXTERNAL_INCLUDE    :=  -I$(WUT_ROOT)/include/libutilswut
 ```
-Libraries that will be linked in, need to defined in `LIBS`, seperated by a space.  
+Libraries that will be linked in, need to defined in `LIBS`, seperated by a space. `libwups` will be needed by all plugin, all other are optional. Most likely you will link against utility libraries like [libutils](https://github.com/Maschell/libutils/tree/wut) and wut libraries to [use system functions](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-use-official-system-functions).
+
 The path which contains the according binaries is defined in `EXTERNAL_LIBPATHS` (with `-L` as prefix), the path to the header in `EXTERNAL_INCLUDE` (with `-I` as prefix), seperated by a space. `EXTERNAL_INCLUDE` is also used to define other external include files.  
 `LIBDIRS` can be used as a shortcut. It refers to directory containing the binaries of the libary in a subfolder called `lib`, and the header in a subfolder called `include`.  
 
