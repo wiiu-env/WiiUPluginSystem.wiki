@@ -16,7 +16,7 @@ Here will be put some useful information for the developers.
 ## Development of plugins
 The following wiki pages will help creating new plugins:
 
-### Developement
+### Development
 * [Overview of plugin development](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-develope-a-new-plugin)
 * [Using the Makefile](https://github.com/Maschell/WiiUPluginSystem/wiki/Plugin-Makefile)
 * [Setting meta information](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-develope-a-new-plugin#meta-information)
