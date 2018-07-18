@@ -22,6 +22,8 @@ WUPS plugins support using system functions by linking against the wut libraries
   
 Instructions on how to install wut can be found on the [official repository](https://github.com/decaf-emu/wut).
 
+**Make sure to set the `WUT_ROOT` environment variable to the place where you installed wut.**
+
 # libutils (wut edition)
 [libutils](https://github.com/Maschell/libutils/tree/wut) (wut branch) is a library which provides common functions to the user. This includes logging, file access and many more. See the repository for instruction on how install and use it.  
 
