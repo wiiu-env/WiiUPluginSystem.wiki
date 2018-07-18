@@ -21,7 +21,7 @@ The "make" builds the library, the "make install" copies it into your DEVKITPRO 
 WUPS plugins support using system functions by linking againts the wut libraries.
 Instructions on how to install wut can be found on the [official repository](https://github.com/decaf-emu/wut).
 
-## libutils (wut edition)
+# libutils (wut edition)
 [libutils](https://github.com/Maschell/libutils/tree/wut) (wut branch) is a library which provides common functions to the user. This includes logging, file access and many more. See the repository for instruction on how install and use it.  
 
 **Note:** You may have already installed the non-wut version to compile the plugin loader. Plugins will most likely need the **wut** branch/version. 
