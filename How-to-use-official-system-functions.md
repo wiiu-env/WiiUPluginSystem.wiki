@@ -98,4 +98,4 @@ OSDynLoad_FindExport(coreinit_handle, 0, "GX2Init", &GX2Init);
 Now the function `GX2Init` canbe used. 
 
 Notice: This was a really oversimplified example, you might take a look at the [dynamic_libs](https://github.com/Maschell/dynamic_libs/).  
-For more information checkout the [dynload function](https://github.com/decaf-emu/wut/blob/master/include/coreinit/dynload.h)
+For more information checkout the [dynload functions](https://github.com/decaf-emu/wut/blob/master/include/coreinit/dynload.h)
