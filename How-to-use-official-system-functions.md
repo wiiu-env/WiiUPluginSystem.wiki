@@ -1,9 +1,9 @@
 # Overview
-On the Wii U all system libraries are linked dynamically  (with a few exceptions), not statically. This means the libraries are provides as extra files (.rpl) and loaded when needed.
+On the Wii U all system libraries are linked dynamically  (with a few exceptions), not statically. This means the libraries are provides as extra files (.rpl) and loaded + linked when needed.
 
-There are two ways to load an use `.rpl` files.
+There are two ways to load and use `.rpl` files.
 1. The loader resolves any usages of libraries, resulting in a transparent dynamic linking.
-2. Using system functions to explicitly load and use libraries via `OSDynLoad_Acquire `OSDynLoad_FindExport`.
+2. Using system functions to explicitly load and use libraries via `OSDynLoad_Acquire `OSDynLoad_FindExport` on run time.
 
 # Let the loader resolve library usages.
 For the system libraries (`.rpl` files in the [OSv10 title](http://wiiubrew.org/wiki/Cafe_OS#Libraries)) you can link against stub libraries provided by [wut](https://github.com/decaf-emu/wut).  
@@ -20,9 +20,9 @@ int main(){
     OSScreenShutdown();
 }
 ```
-Because we used functions from the `coreinit.rpl` we need to link it with `libcoreinit` which is located in `$(WUT_ROOT)/lib`. When using the [example Makefile](https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/makefile.mk), you simply would have add `-lcoreinit` to the `LIBS` variable, and make sure `$(WUT_ROOT)` was added to `LIBDIRS`.
+Because we used functions from the `coreinit.rpl` we need to link with `libcoreinit` which is located in `$(WUT_ROOT)/lib`. When using the [example Makefile](https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/makefile.mk), you simply would have add `-lcoreinit` to the `LIBS` variable, and make sure `$(WUT_ROOT)` was added to `LIBDIRS`.
 
-The following snippet from the example Makefile allows to use function from the `coreinit.rpl` and `nsysnet.rpl`
+The following snippet from the example Makefile allows to use functions from the `coreinit.rpl` and `nsysnet.rpl`.
 ```
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
@@ -62,7 +62,7 @@ int main(){
     OSScreenShutdown();
 }
 ```
-Now the file can be simply linked against `coreinit.rpl`.
+Now the file can be simply linked against `libcoreinit`.
 
 ### How do I know the return/argument types of a function?
 Reverse engineering.  
@@ -71,12 +71,12 @@ Downloading via [JNUSTool](https://gbatemp.net/threads/jnustool-nusgrabber-and-c
   
 The `.rpl` files can be converted to standard elf with [rplf2elf](https://github.com/Relys/rpl2elf).  
   
-There are also rpx/rpl plugin for IDA:  
+There are also rpx/rpl plugin for IDA, these allow you to use them without converting to standard elf:  
 * [Version 6](https://gbatemp.net/threads/ida-pro-wii-u-loader.382433/)
 * [Version 7+](https://github.com/decaf-emu/ida_rpl_loader)
 
 # Using OSDynLoad_Acquire and OSDynLoad_FindExport
-**For most cases it's enough to let the loader resolve any library usages**, but you may want to load any extra (optional?) library during runtime.  
+**For most cases it's enough to let the loader resolve any library usages**, but you may want to load any extra (optional?) libraries during runtime.  
 
 The following example code shows how load a system library ("gx2.rpl", the library used for graphics).
 
@@ -87,14 +87,15 @@ if(error != OS_DYNLOAD_OK){
    // Error while loading
 }
 ```
-The `OSDynLoad_Acquire` will try to find a `gx2.rpl`, the system library path and the code foldering of the currently running application are checked.
-On success, the library will be loaded into memory and the pointer module handler (`gx2ModuleHandle`) filled.  
+The `OSDynLoad_Acquire` will try to find a `gx2.rpl`. The __system library path__ and the __code folder of the currently running application__ are checked.
+On success, the library will be loaded into memory and the pointer module handler (`gx2ModuleHandle`) will be filled.  
 This handle can be used to get functions pointers (from the `.export` section) of library.
 
 ```
 void (* GX2Init)();
 OSDynLoad_FindExport(coreinit_handle, 0, "GX2Init", &GX2Init);
 ```
-Now the function `GX2Init` could be used. 
-This was a really oversimplified example, you might take a look at the [dynamic_libs](https://github.com/Maschell/dynamic_libs/).  
+Now the function `GX2Init` canbe used. 
+
+Notice: This was a really oversimplified example, you might take a look at the [dynamic_libs](https://github.com/Maschell/dynamic_libs/).  
 For more information checkout the [dynload function](https://github.com/decaf-emu/wut/blob/master/include/coreinit/dynload.h)
