@@ -6,7 +6,7 @@ There are two ways to load an use `.rpl` files.
 2. Using system functions to explicitly load and use libraries via `OSDynLoad_Acquire `OSDynLoad_FindExport`.
 
 # Let the loader resolve library usages.
-For the system libraries (`.rpl` files in the [OSv10 title](http://wiiubrew.org/wiki/Cafe_OS#Libraries)) you can link against stub libabries provided by [wut](https://github.com/decaf-emu/wut).  
+For the system libraries (`.rpl` files in the [OSv10 title](http://wiiubrew.org/wiki/Cafe_OS#Libraries)) you can link against stub libraries provided by [wut](https://github.com/decaf-emu/wut).  
 wut also provides [header files](https://github.com/decaf-emu/wut/tree/master/include) for most of the libraries which can be used.  
 The WUPS loader will resolve the usage of the functions automatically.
 
@@ -35,11 +35,11 @@ LIBDIRS             := $(WUPSDIR) $(WUT_ROOT)
 #---------------------------------------------------------------------------------
 LIBS := -lwups -lutilswut -lcoreinit -lnsysnet
 ```
+## How do I know which functions I can use? 
+A list of all function exports from all system libraries can be found on the [wut repository](https://github.com/decaf-emu/wut/tree/master/cafe). All of these functions are defined, but not all of them are declared in the wut headers.
+For the most common functions you should find declarations in [wut headers](https://github.com/decaf-emu/wut/tree/master/include). If you have any declarations that are missing, feel free to add them to wut via an pull request!
 
 ## How to use functions that are missing in the wut headers?
-
-## How do I know which functions even exist when some are missing in the headers? 
-A list of all function exports from all system libraries can be found on the [wut repository](https://github.com/decaf-emu/wut/tree/master/cafe). All of these functions are defined, but not all of them are declared in the headers.
 
 Example:
 ```
@@ -65,7 +65,7 @@ int main(){
 Now the file can be simply linked against `coreinit.rpl`.
 
 ### How do I know the return/argument types of a function?
-Reverse engineering.
+Reverse engineering.  
 All system libraries can be dumped from your console (TODO: add path) or downloaded from the NUS (title id 00050010-1000400A) with any NUS Downloader.  
 Downloading via [JNUSTool](https://gbatemp.net/threads/jnustool-nusgrabber-and-cdecrypt-combined.413179/): `java -jar JNUSTool.jar  000500101000400A  -file .*`, bring your own common key.  
   
