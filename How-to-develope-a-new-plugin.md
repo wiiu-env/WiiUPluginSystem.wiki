@@ -57,7 +57,10 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Function-replacing
 # Simple example
 This is one of the simplest plugin possible:  
 ``` C
-#include <wups.h> 
+#include <wups.h>
+#include <nsysnet/socket.h>
+#include <utils/logger.h>
+#include <coreinit/filesystem.h>
 
 // Mandatory plugin information.
 WUPS_PLUGIN_NAME("Plugin template");
@@ -68,9 +71,7 @@ WUPS_PLUGIN_LICENSE("BSD");
 
 // Gets called once the loader exists.
 ON_APPLICATION_START(){
-    InitOSFunctionPointers();
-    InitSocketFunctionPointers();
-
+    socket_lib_init();
     log_init();
     DEBUG_FUNCTION_LINE("ON_APPLICATION_PLUGIN\n");
 }
@@ -86,6 +87,6 @@ DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *
 // Replace it.
 WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
-This code does serval things. At first it includes the wups header `<wups.h>` which is needed to use any WUPS related functions / macros. After that the meta information are set. The `ON_APPLICATION_START` hook is used to log a short messages everytime an application was started. At the end a function replacement for the `FSOpenFile` function of the `coreinit.rpl` is replaced.  
+This code does serval things. At first it includes the wups header `<wups.h>` which is needed to use any WUPS related functions / macros, `<utils/logger.h>` is from libutils and helps logging. The other include will let use the system libraries. After that, the meta information are set. The `ON_APPLICATION_START` hook is used to log a short messages everytime an application was started. At the end the `FSOpenFile` function of the `coreinit.rpl` is replaced using the `DECL_FUNCTION` macro.  
 A example plugin with detailed comments can be found here (requires [wut](https://github.com/decaf-emu/wut)):  
 https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp
