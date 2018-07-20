@@ -65,9 +65,14 @@ wups_loader_app_started_args_t is a struct with the following elements:
 typedef struct wups_loader_app_started_args_t {
      bool sd_mounted;    // is true when an sd card was mounted.
      bool usb_mounted;   // is true when an usb device was mounted.
+     bool kernel_access; // is true when the kernel functions can be used.
 } wups_loader_app_started_args_t;
 ```
-Make sure to use the FS_Access() macro to actually get access to the sd/usb device. Read the following page for detailed information: TODO
+* Make sure to use the `WUPS_FS_ACCESS()` macro to actually get access to the sd/usb device. 
+* To request access to the kernel functions, you need add the `WUPS_ALLOW_KERNEL` macro to your plugin.  
+
+Read the following page for detailed information in inherited functions:  
+https://github.com/Maschell/WiiUPluginSystem/wiki/Inherit-functions-from-the-loader
 
 ------
 # ON_APPLICATION_START()
