@@ -38,6 +38,11 @@ The plugin also stores some "hidden" meta information that will be generated aut
 More information on adjusting the Makefile can be found here:  
 https://github.com/Maschell/WiiUPluginSystem/wiki/Plugin-Makefile
 
+## Use system libraries
+
+System libraries are linked dynamically with each application and we can use them too in homebrew.
+A small guide on how to use them can be found [here](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-use-official-system-functions)
+
 ## Hooks
 The plugin can set up serveral hooks which will be called by the plugin loader. Details can be found here:   
 https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks
