@@ -87,6 +87,6 @@ DECL_FUNCTION(int, FSOpenFile, FSClient *pClient, FSCmdBlock *pCmd, const char *
 // Replace it.
 WUPS_MUST_REPLACE(FSOpenFile, WUPS_LOADER_LIBRARY_COREINIT, FSOpenFile);
 ```
-This code does serval things. At first it includes the wups header `<wups.h>` which is needed to use any WUPS related functions / macros, `<utils/logger.h>` is from libutils and helps logging. The other include will let use the system libraries. After that, the meta information are set. The `ON_APPLICATION_START` hook is used to log a short messages everytime an application was started. At the end the `FSOpenFile` function of the `coreinit.rpl` is replaced using the `DECL_FUNCTION` macro.  
+This code does serval things. At first it includes the wups header `<wups.h>` which is needed to use any WUPS related functions / macros, `<utils/logger.h>` is from libutils and helps logging. The other includes come from wut and will let us use the system libraries. After that, the meta information are set. The `ON_APPLICATION_START` hook is used to log a short messages everytime an application was started. At the end the `FSOpenFile` function of the `coreinit.rpl` is replaced using the `DECL_FUNCTION` macro.  
 A example plugin with detailed comments can be found here (requires [wut](https://github.com/decaf-emu/wut)):  
 https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp
