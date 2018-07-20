@@ -17,10 +17,11 @@ Here will be put some useful information for the developers.
 The following wiki pages will help creating new plugins:
 
 ### Development
-* [Overview of plugin development](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-develope-a-new-plugin)
+* [Overview of plugin development](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-develop-a-new-plugin)
 * [Using the Makefile](https://github.com/Maschell/WiiUPluginSystem/wiki/Plugin-Makefile)
 * [Setting meta information](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-develope-a-new-plugin#meta-information)
 * [How to use official system functions](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-use-official-system-functions)
+* [Inherit functions from the loader](https://github.com/Maschell/WiiUPluginSystem/wiki/Inherit-functions-from-the-loader)
 * [Using built in hooks](https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks)
 * [Replacing functions](https://github.com/Maschell/WiiUPluginSystem/wiki/Function-replacing)
 * [Register to the configuration menu](https://github.com/Maschell/WiiUPluginSystem/wiki/Register-to-the-configuration-menu)
