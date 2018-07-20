@@ -43,6 +43,10 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Plugin-Makefile
 System libraries are linked dynamically with each application and we can use them too in homebrew.
 A small guide on how to use them can be found [here](https://github.com/Maschell/WiiUPluginSystem/wiki/How-to-use-official-system-functions)
 
+## Inherit functions from the plugin loader.
+In order to gain access to the file system (e.g. sd card), use overlays or get kernel access you have to add certain macros to your plugin. Details can be found here:  
+https://github.com/Maschell/WiiUPluginSystem/wiki/Inherit-function-from-the-loader
+
 ## Hooks
 The plugin can set up serveral hooks which will be called by the plugin loader. Details can be found here:   
 https://github.com/Maschell/WiiUPluginSystem/wiki/Using-hooks
