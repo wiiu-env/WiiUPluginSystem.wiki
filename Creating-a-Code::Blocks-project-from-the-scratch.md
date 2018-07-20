@@ -38,9 +38,9 @@ This can be done with the following steps:
 
 Common include paths would be:
 ```
-C:\devkitPro\wups\include
-C:\devkitPro\portlibs\ppc\include
-C:\devkitPro\portlibs\ppc\include\libutils
+<path-to-installed-devkitpro>\wups\include
+<path-to-installed-wut>\include
+<path-to-installed-wut>\include\libutils\wut
 ```
 
 **Adding the source files**  
