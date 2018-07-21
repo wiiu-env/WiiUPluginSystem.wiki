@@ -73,7 +73,7 @@ If the plugin doesn't have the required access, calling the functions has no eff
 
 # WUPS_ALLOW_OVERLAY()
 **Description:**  
-This macro allows you to use the overlay functions. It's possible to open a simple OSScreen at any time.  
+This macro allows you to use the overlay functions. It's possible to open a simple OSScreen whenever the home menu is allowed.  
 WUPS provide to a convinient way to open and use such a menu using the following functions:
 ```C++
 // Callback used when opening the overlay.
