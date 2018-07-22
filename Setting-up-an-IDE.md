@@ -15,11 +15,10 @@ Once you have opened Code::Blocks, you can access the compiler options via `Sett
 4. Set `Compiler's installation directory` to the bin folder of your DEVKITPPC installation (on windows probably `C:\devkitPro\devkitPPC\bin`)
 5. Set `C compiler` to `powerpc-eabi-gcc` (on windows `powerpc-eabi-gcc.exe`)
 6. Set `C++ compiler` to `powerpc-eabi-g++` (on windows `powerpc-eabi-g++.exe`)
-7. Set `C++ compiler` to `powerpc-eabi-g++` (on windows `powerpc-eabi-g++.exe`)
-8. Set `Linker for dynamic libs:` to `powerpc-eabi-g++` (on windows `powerpc-eabi-g++.exe`)
-9. Set `Linker for static libs:` to `powerpc-eabi-ar` (on windows `powerpc-eabi-ar.exe`)
-10. Set `Make program` to `make` (on windows `make.exe`)
-11. Save the settings by clicking on `Ok`
+7. Set `Linker for dynamic libs:` to `powerpc-eabi-g++` (on windows `powerpc-eabi-g++.exe`)
+8. Set `Linker for static libs:` to `powerpc-eabi-ar` (on windows `powerpc-eabi-ar.exe`)
+9. Set `Make program` to `make` (on windows `make.exe`)
+10. Save the settings by clicking on `Ok`
 
 An example configuration can be found here:  
 ![Example configuration of the compiler in Code::Blocks](https://i.imgur.com/cnfkmHR.gif)
