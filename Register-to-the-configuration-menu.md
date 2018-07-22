@@ -173,7 +173,8 @@ WUPS_GET_CONFIG() {
     return config;
 }
 ```
-
+See the class definition for more information:   
+https://github.com/Maschell/WiiUPluginSystem/blob/master/wups_include/wups/config/WUPSConfigItemBoolean.h
   
 ## WUPSConfigItemMultipleValues - Multiple choice out of multiple labeled values
 This item can be used to create a item which multiple, pre-defined values. Each value has it's own label (provided as value/label pairs). 
@@ -229,3 +230,8 @@ WUPS_GET_CONFIG() {
 
     return config;
 }
+```
+
+See the class definition for more information:   
+https://github.com/Maschell/WiiUPluginSystem/blob/master/wups_include/wups/config/WUPSConfigItemMultipleValues.h
+  
