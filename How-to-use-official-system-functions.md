@@ -2,10 +2,10 @@
 On the Wii U all system libraries are linked dynamically  (with a few exceptions), not statically. This means the libraries are provides as extra files (.rpl) and loaded + linked when needed.
 
 There are two ways to load and use `.rpl` files.
-1. The loader resolves any usages of libraries, resulting in a transparent dynamic linking.
+1. The loader resolves any usages of libraries, resulting in a transparent dynamic linking. (recommended)
 2. Using system functions to explicitly load and use libraries via `OSDynLoad_Acquire `OSDynLoad_FindExport` on run time.
 
-# 1. Let the loader resolve library usages.
+# Option 1: Let the loader resolve library usages. (recommended)
 For the system libraries (`.rpl` files in the [OSv10 title](http://wiiubrew.org/wiki/Cafe_OS#Libraries)) you can link against stub libraries provided by [wut](https://github.com/decaf-emu/wut).  
 wut also provides [header files](https://github.com/decaf-emu/wut/tree/master/include) for most of the libraries which can be used.  
 The WUPS loader will resolve the usage of the functions automatically.
@@ -75,7 +75,7 @@ There are also rpx/rpl plugin for IDA, these allow you to use them without conve
 * [Version 6](https://gbatemp.net/threads/ida-pro-wii-u-loader.382433/)
 * [Version 7+](https://github.com/decaf-emu/ida_rpl_loader)
 
-# 2. Using OSDynLoad_Acquire and OSDynLoad_FindExport
+# Option 2: Using OSDynLoad_Acquire and OSDynLoad_FindExport (not recommended))
 **For most cases it's enough to let the loader resolve any library usages**, but you may want to load any extra (optional?) libraries during runtime.  
 
 The following example code shows how load a system library ("gx2.rpl", the library used for graphics).
