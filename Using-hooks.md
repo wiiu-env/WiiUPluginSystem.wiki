@@ -1,6 +1,5 @@
 The plugin system provides serveral hooks the plugin can use. An example plugin that is using all hooks can be found [here](https://github.com/Maschell/WiiUPluginSystem/blob/master/plugins/example_plugin/src/main.cpp). 
 
-
 An overview of all hooks can be found here:
 
 # ON_APP_STATUS_CHANGED(status)
@@ -58,7 +57,7 @@ Everytime the loader gets opened, existing plugins get unloaded. Before the actu
 Gets called when a application was started, but **before** the function were patched. The given arguments provides some extra information. Check the notes for detailed information.
 
 **Notes:**  
-If you want to hook into the application start, but **after** the function were patched, use the _ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
+If you want to hook into the application start, but **after** the function were patched, use the _ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by the plugin loader. This means other plugin may have already patched functions which interfer function results.  
 
 wups_loader_app_started_args_t is a struct with the following elements:  
 ``` C
@@ -75,7 +74,7 @@ Read the following page for detailed information in inherited functions:
 https://github.com/Maschell/WiiUPluginSystem/wiki/Inherit-functions-from-the-loader
 
 ------
-# ON_APPLICATION_START()
+# ON_FUNCTIONS_PATCHED()
 **Arguments:**
 - none
 
@@ -84,7 +83,7 @@ https://github.com/Maschell/WiiUPluginSystem/wiki/Inherit-functions-from-the-loa
 Gets called when a application was started, but **after** the function were patched.
 
 **Notes:**  
-If you want to hook into the application start, but **before** the function were patched, use the _ON_FUNCTIONS_PATCHED_ hook. Both hook, together with the actual function patching will be done by plugin. This means other plugin may have already patched functions which interfer function results.  
+If you want to hook into the application start, but **before** the function were patched, use the _ON_APPLICATION_START_ hook. Both hook, together with the actual function patching will be done by the plugin loader. This means other plugin may have already patched functions which interfer function results.  
 
 ------
 # ON_APPLICATION_ENDING()
@@ -96,7 +95,7 @@ If you want to hook into the application start, but **before** the function were
 Gets called when the application is ending.
 
 **Notes:**  
-This hook gets called whenever the console uses ___PPCExit()_. This may be too late for some applications. As an alternative you could also use the __ON_APP_STATUS_CHANGED__ hook and check for the _WUPS_APP_STATUS_CLOSED_ status. This indicates the request of closing the running application. For more information check the _ON_APP_STATUS_CHANGED_ hook.
+This hook is a shortcut for when the _ON_APP_STATUS_CHANGED_ hook get's called with `WUPS_APP_STATUS_CLOSED `. For more information check the _ON_APP_STATUS_CHANGED_ hook.
 
 ------
 # ON_VYSNC()
