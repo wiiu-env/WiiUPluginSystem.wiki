@@ -9,6 +9,7 @@ Here will be put some useful information for the developers.
 ## General
 * [Setting up the Toolchain](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-the-Toolchain)
 * [Installing the required libraries for creating plugins](https://github.com/Maschell/WiiUPluginSystem/wiki/Installing-the-required-libraries).
+* [Recommended] [Setting up wut](https://github.com/Maschell/WiiUPluginSystem/wiki/Setting-up-wut)
 
 ## Development of the plugin loader
 * [How to compile the loader](https://github.com/Maschell/WiiUPluginSystem/wiki/Compiling-the-Wii-U-Plugin-System-Loader)
